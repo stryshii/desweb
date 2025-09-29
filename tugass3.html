@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Kalkulator Aritmatika</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+
+  <div class="bg-white shadow-lg rounded-2xl p-6 w-full max-w-md">
+    <h2 class="text-2xl font-bold text-center text-blue-600 mb-6">Kalkulator Aritmatika</h2>
+    
+    <!-- Input -->
+    <div class="mb-4">
+      <label for="bil1" class="block font-medium text-gray-700">Bilangan 1</label>
+      <input type="number" id="bil1" class="w-full mt-1 p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-400 focus:outline-none">
+    </div>
+
+    <div class="mb-4">
+      <label for="bil2" class="block font-medium text-gray-700">Bilangan 2</label>
+      <input type="number" id="bil2" class="w-full mt-1 p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-400 focus:outline-none">
+    </div>
+
+    <!-- Tombol Operasi -->
+    <div class="grid grid-cols-4 gap-2 mb-6">
+      <button onclick="hitung('+')" class="bg-blue-500 hover:bg-blue-600 text-white py-2 rounded-lg">+</button>
+      <button onclick="hitung('-')" class="bg-blue-500 hover:bg-blue-600 text-white py-2 rounded-lg">−</button>
+      <button onclick="hitung('*')" class="bg-blue-500 hover:bg-blue-600 text-white py-2 rounded-lg">×</button>
+      <button onclick="hitung('/')" class="bg-blue-500 hover:bg-blue-600 text-white py-2 rounded-lg">÷</button>
+    </div>
+
+    <!-- Tombol Reset -->
+    <div class="mb-6">
+      <button onclick="resetKalkulator()" class="w-full bg-red-500 hover:bg-red-600 text-white py-2 rounded-lg">Reset</button>
+    </div>
+
+    <!-- Output -->
+    <div class="text-center">
+      <h3 class="text-lg font-semibold text-gray-700">Hasil:</h3>
+      <span id="hasil" class="text-2xl font-bold text-green-600">0</span>
+    </div>
+  </div>
+
+  <script>
+    function hitung(operator) {
+      let bil1 = parseFloat(document.getElementById("bil1").value);
+      let bil2 = parseFloat(document.getElementById("bil2").value);
+      let hasil = 0;
+
+      if (isNaN(bil1) || isNaN(bil2)) {
+        alert("Masukkan kedua bilangan terlebih dahulu!");
+        return;
+      }
+
+      switch (operator) {
+        case '+':
+          hasil = bil1 + bil2;
+          break;
+        case '-':
+          hasil = bil1 - bil2;
+          break;
+        case '*':
+          hasil = bil1 * bil2;
+          break;
+        case '/':
+          if (bil2 === 0) {
+            alert("Tidak bisa dibagi dengan nol!");
+            return;
+          }
+          hasil = bil1 / bil2;
+          break;
+      }
+
+      document.getElementById("hasil").textContent = hasil;
+    }
+
+    function resetKalkulator() {
+      document.getElementById("bil1").value = "";
+      document.getElementById("bil2").value = "";
+      document.getElementById("hasil").textContent = "0";
+    }
+  </script>
+
+</body>
+</html>
